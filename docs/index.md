@@ -4,12 +4,13 @@ icon: lucide/hammer
 
 # Introduction
 
-Fabricate is a meta build system.
-You describe your build in a Lua script, `fab.lua`, and Fabricate turns it into a build file for [Ninja](https://ninja-build.org/).
-Ninja then runs the build and rebuilds only what changed.
+Fabricate is a minimal build system.
+Instead of fully abstracting away toolchains, compiler flags, and dependency management, it is a thin layer over [Ninja](https://ninja-build.org/).
+You write the build in Lua, and Fabricate turns it into a Ninja build file.
+Built-in modules handle common toolchains, and you can write your own rules wherever you need more control.
 
-Fabricate ships with [built-in modules](reference/modules.md) for common toolchains, and you can define your own rules for any other tool.
-It can also fetch other Git repositories that your project builds against.
+Fabricate primarily caters to projects that call their compilers, assemblers, and linkers directly, such as kernels and firmware.
+However, tries to be flexible enough to be useful for projects of any kind.
 
 ## What Fabricate is not
 
